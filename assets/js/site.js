@@ -27,7 +27,7 @@
   var manifesto = document.getElementById("manifesto");
   var words = [];
   if(manifesto){
-    var HOT = { "dieciséis":1, "inventamos.":1, "sixteenth":1, "invented":1 };
+    var HOT = { "16":1, "esencia":1, "mensaje":1, "essence":1, "message":1 };
     var parts = manifesto.textContent.trim().split(/\s+/);
     manifesto.textContent = "";
     parts.forEach(function(w, i){

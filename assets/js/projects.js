@@ -35,7 +35,7 @@ window.PROJECTS = [
     case: "city-roads-wear",
     services: ["marca", "tienda", "video"],
     status: "Por estrenar",
-    order: 6,
+    order: 4,
     short: "Ropa con el plano de tu ciudad en la espalda: un estilo pegado en la calle, un video de lanzamiento y una tienda que se recorre como una pared.",
     en: {
       short: "Clothes with the map of your city on your back: a street-pasted style, a launch video and a store you browse like a wall.",
@@ -95,7 +95,7 @@ window.PROJECTS = [
     types: ["Marca", "Web"],
     services: ["marca", "web", "sistemas"],
     status: "Continuo",
-    order: 4,
+    order: 6,
     short: "Nos aplicamos nuestro propio proceso: volvimos a la historia de la bola que falta, ordenamos la marca y la llevamos a un sitio nuevo, una guía para nuestros documentos y un panel propio para cada MIRA y cada llamada.",
     en: {
       short: "We ran our own process on ourselves: we went back to the story of the missing ball, put the brand in order and carried it into a new website, a guide for our documents and our own panel for every MIRA and every call.",

@@ -155,3 +155,14 @@
 /* what MIRA is, said inside the h1 (for people and for Google), in the voice of a label */
 .mira-what{display:block;margin:0 0 18px;font-family:var(--font-mono);font-variation-settings:"MONO" 1;font-size:.8125rem;font-weight:400;
   letter-spacing:.1em;line-height:1.5;text-transform:uppercase;color:var(--accent)}
+
+/* the intro's showcase: approved cases and demo projects, below the start */
+.mira-show{margin-top:120px}
+.mira-show + .mira-show{margin-top:96px}
+.mira-show .sec-head{margin-bottom:40px}
+.mira-show-h{font-size:clamp(2.4rem,5vw,4.4rem)}
+.mira-show .work{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mira-show .work > li{min-width:0}
+/* the quiz box is also .card: the project cards keep their own size */
+.mira-show .card.tile{max-width:none;margin:0;padding:10px;border-radius:20px}
+@media (max-width:720px){ .mira-show .work{grid-template-columns:minmax(0,1fr)} .mira-show{margin-top:88px} .mira-show + .mira-show{margin-top:72px} }

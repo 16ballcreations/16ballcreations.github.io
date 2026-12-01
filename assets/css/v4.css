@@ -397,3 +397,14 @@
   .ms-list{grid-template-columns:1fr}
   .method-steps{margin-top:64px}
 }
+
+/* /agenda/: Google's booking calendar, inside a tile */
+.agenda-frame{padding:0;overflow:hidden;background:#fff;border-radius:20px}
+.agenda-frame iframe{display:block;width:100%;height:760px;border:0}
+.agenda-note{margin:14px 0 0;color:var(--iron);font-size:.75rem}
+.agenda-note a{color:var(--bone)}
+.agenda-soon{padding:40px 36px;max-width:720px}
+.agenda-wa{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid var(--hairline)}
+.agenda-wa p{margin:0;font-family:var(--font-display);font-size:1.6rem;color:var(--white)}
+.agenda-soon p{margin:0 0 22px;font-size:1.125rem;color:var(--bone)}
+@media (max-width:720px){ .agenda-frame iframe{height:900px} .agenda-soon{padding:28px 22px} }

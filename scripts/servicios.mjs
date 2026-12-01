@@ -54,7 +54,7 @@ const LOCALES = {
     t: {
       home: "Inicio", homeLabel: "16 Ball Creations, inicio", openMenu: "Abrir el men&uacute;", sections: "Secciones",
       work: "Proyectos", services: "Servicios", how: "Cómo trabajamos", studio: "Estudio", contact: "Contacto",
-      miraBtn: "Haz tu MIRA", miraFree: "Haz tu MIRA gratis", write: "Escríbenos", seeWork: "Ver proyectos",
+      miraBtn: "Haz tu MIRA", bookBtn: "Agenda tu llamada", miraFree: "Haz tu MIRA gratis", write: "Escríbenos", seeWork: "Ver proyectos",
       slogan: "Si no existe, lo creamos.", mail: "Correo", freeRes: "Recursos gratis", privacy: "Privacidad", privacyHref: "/privacidad/", other: "English", otherShort: "EN",
       forWhom: "Para quién es", includes: "Lo que incluye", howK: "Cómo lo hacemos", stepsH: "Paso a <em>paso</em>",
       stepsLead: "Siempre en el mismo orden: primero entendemos tu marca, después construimos. Ningún paso se salta.",
@@ -89,7 +89,7 @@ const LOCALES = {
     t: {
       home: "Home", homeLabel: "16 Ball Creations, home", openMenu: "Open the menu", sections: "Sections",
       work: "Work", services: "Services", how: "How we work", studio: "Studio", contact: "Contact",
-      miraBtn: "Start your MIRA", miraFree: "Start your free MIRA", write: "Write to us", seeWork: "See our work",
+      miraBtn: "Start your MIRA", bookBtn: "Book your call", miraFree: "Start your free MIRA", write: "Write to us", seeWork: "See our work",
       slogan: "If it doesn't exist, we create it.", mail: "Email", freeRes: "Free resources", privacy: "Privacy", privacyHref: "/en/privacy/", other: "Español", otherShort: "ES",
       forWhom: "Who it's for", includes: "What's included", howK: "How we do it", stepsH: "Step by <em>step</em>",
       stepsLead: "Always in the same order: first we understand your brand, then we build. No step gets skipped.",
@@ -170,7 +170,7 @@ ${JSON.stringify(jsonld, null, 2)}
 <link rel="preload" href="/assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fuentes.css?v=2">
 <link rel="stylesheet" href="/assets/css/site.css?v=16">
-<link rel="stylesheet" href="/assets/css/v4.css?v=22">
+<link rel="stylesheet" href="/assets/css/v4.css?v=23">
 </head>`;
 }
 
@@ -189,11 +189,10 @@ function header(L, key, other){
     <nav class="nav" id="siteNav" aria-label="${t.sections}">
       <a href="${L.base}#proyectos">${t.work}<sup>${PROJECTS.length}</sup></a>
       <a href="${L.base}${L.dir}/">${t.services}</a>
-      <a href="${L.base}#proceso">${t.how}</a>
       <a href="${L.base}#estudio">${t.studio}</a>
       <a href="${L.base}#contacto">${t.contact}</a>
       <a class="lang" href="${other || pair(L, key)}" hreflang="${OTHER[L.lang]}" lang="${OTHER[L.lang]}" aria-label="${t.other}">${t.otherShort}</a>
-      <a class="btn btn-sm btn-primary" href="${L.mira}">${t.miraBtn}</a>
+      <a class="btn btn-sm btn-primary" href="${L.base}agenda/">${t.bookBtn}</a>
     </nav>
   </div>
 </header>`;
@@ -743,6 +742,80 @@ ${footer(L)}`;
 /* ---------- free resources: /recursos/ and each resource (scripts/recursos-data.mjs) ---------- */
 const resUrl = (L, slug) => L.base + RESOURCES[L.lang].dir + "/" + (slug ? slug + "/" : "");
 const otherResUrl = (L, i) => { const O = LOCALES[OTHER[L.lang]]; return resUrl(O, i == null ? "" : RESOURCES[O.lang].items[i].slug); };
+/* ---------- /agenda/: book a 30-minute call ----------
+   The booking itself is Google Calendar's appointment schedule (Renne's
+   calendar: 30 min, Monday to Thursday, mornings). AGENDA_URL is its public
+   link; Google sends the invitation, the Meet link and the reminders, and
+   never offers a slot that is already taken. */
+function agendaUrl(){ return "https://calendar.google.com/calendar/appointments/schedules/AcZssZ03eIfiHzHPKqD5DOzUeUKzo9SWt47IBTD-Z2suGWUy_TC1Mg-_R2wmWtHM0FViW_nGBWQ0OiCN"; }
+function agendaWords(){ return {
+  es: { dir:"agenda", crumb:"Agenda tu llamada", title:"Agenda tu llamada · 16 Ball Creations",
+    desc:"Agenda una videollamada de 30 minutos con 16 Ball Creations, de lunes a jueves en la mañana, para conocer tu marca antes de proponerte nada.",
+    kicker:"Media hora para conocernos", h1:"Agenda tu <em>llamada</em>",
+    lead:"Escoge el espacio que mejor te quede: 30 minutos por videollamada de Google Meet, de lunes a jueves en la mañana. Tú traes tu historia; nosotros, las preguntas.",
+    tz:"De lunes a jueves, de 9:30 a 12:00 (hora de Colombia). Si estás en otro país, el calendario te muestra las horas en la tuya.",
+    frame:"Calendario para agendar la llamada con 16 Ball Creations",
+    open:"Abrir el calendario en otra pestaña", soon:"Muy pronto vas a poder agendar aquí. Mientras tanto, escríbenos por WhatsApp y cuadramos la hora.",
+    wa:"Escribir por WhatsApp", waK:"¿Prefieres escribirme?", waBtn:"Contáctame por WhatsApp", waText:"Hola, Renne. Vengo de la página de 16 Ball Creations y quiero hablar de mi proyecto.", prepK:"Si quieres llegar con todo", prepH:"Haz tu <em>MIRA</em> antes",
+    prep:"Son unos cuatro minutos y no cuesta nada. Con tus respuestas llegamos a la llamada sabiendo de dónde viene tu marca y qué quieres lograr.",
+    prepBtn:"Haz tu MIRA gratis", mira:"/mira/" },
+  en: { dir:"agenda", crumb:"Book your call", title:"Book your call · 16 Ball Creations",
+    desc:"Book a 30-minute video call with 16 Ball Creations, Monday to Thursday mornings, so we can get to know your brand before proposing anything.",
+    kicker:"Half an hour to get to know each other", h1:"Book your <em>call</em>",
+    lead:"Pick the slot that suits you: 30 minutes on a Google Meet call, Monday to Thursday mornings. You bring your story; we bring the questions.",
+    tz:"Monday to Thursday, 9:30 to 12:00 (Colombia time). If you're in another country, the calendar shows the times in yours.",
+    frame:"Calendar to book the call with 16 Ball Creations",
+    open:"Open the calendar in a new tab", soon:"You'll be able to book here very soon. In the meantime, write to us on WhatsApp and we'll find a time.",
+    wa:"Write on WhatsApp", waK:"Rather write to me?", waBtn:"Contact me on WhatsApp", waText:"Hi Renne, I found you on the 16 Ball Creations website and I'd like to talk about my project.", prepK:"If you want to arrive ready", prepH:"Do your <em>MIRA</em> first",
+    prep:"It takes about four minutes and it's free. With your answers we come to the call knowing where your brand comes from and what you want to achieve.",
+    prepBtn:"Start your free MIRA", mira:"/en/mira/" }
+}; }
+function agendaPage(L){
+  const AGENDA_URL = agendaUrl(), t = L.t, A = agendaWords()[L.lang], path = A.dir + "/", other = (L.lang === "es" ? "/en/" : "/") + "agenda/";
+  const jsonld = { "@context":"https://schema.org", "@graph":[
+    { "@type":"WebPage", name:A.crumb, description:A.desc, url:abs(L, path), inLanguage:L.lang, publisher:PROVIDER,
+      potentialAction:{ "@type":"ScheduleAction", name:A.crumb, target:abs(L, path) } },
+    { "@type":"BreadcrumbList", itemListElement:[
+      { "@type":"ListItem", position:1, name:t.home, item:abs(L, "") },
+      { "@type":"ListItem", position:2, name:A.crumb, item:abs(L, path) } ] }
+  ] };
+  const book = AGENDA_URL ? `<div class="agenda-frame tile">
+        <iframe src="${esc(AGENDA_URL)}${AGENDA_URL.includes("?") ? "&" : "?"}gv=true" title="${esc(A.frame)}" loading="lazy" frameborder="0"></iframe>
+      </div>
+      <p class="agenda-note mono">${esc(A.tz)} · <a href="${esc(AGENDA_URL)}" rel="noopener noreferrer" target="_blank">${esc(A.open)}</a></p>
+      <div class="agenda-wa"><p>${esc(A.waK)}</p><a class="btn btn-primary" href="https://wa.me/573104949979?text=${encodeURIComponent(A.waText)}" rel="noopener noreferrer" target="_blank">${esc(A.waBtn)} <span aria-hidden="true">&rarr;</span></a></div>`
+    : `<div class="agenda-soon tile"><p>${esc(A.soon)}</p><div class="actions"><a class="btn btn-primary" href="http://wa.link/nww5qj" rel="noopener noreferrer" target="_blank">${esc(A.wa)} <span aria-hidden="true">&rarr;</span></a></div></div>`;
+  return `${head(L, { title:A.title, description:A.desc, path, jsonld, other })}
+<body class="page-svc page-agenda">
+${header(L, null, other)}
+
+<main id="top">
+  <section class="svc-hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="${L.base}">${t.home}</a></li><li aria-current="page">${esc(A.crumb)}</li></ol>
+      <p class="kicker svc-line-k">${esc(A.kicker)}</p>
+      <h1>${A.h1}</h1>
+      <p class="line">${esc(A.lead)}</p>
+    </div>
+  </section>
+  <section class="sec agenda" id="agendar">
+    <div class="wrap">
+      ${book}
+    </div>
+  </section>
+  <section class="sec agenda-prep">
+    <div class="wrap">
+      <div class="sec-head row-head">
+        <div><p class="kicker">${esc(A.prepK)}</p><h2 class="big method-h">${A.prepH}</h2></div>
+        <div><p class="lead">${esc(A.prep)}</p><div class="actions"><a class="btn" href="${A.mira}">${esc(A.prepBtn)} <span aria-hidden="true">&rarr;</span></a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+${footer(L)}`;
+}
+
 function resourcesPage(L){
   const t = L.t, R = RESOURCES[L.lang], path = R.dir + "/", other = otherResUrl(L);
   const jsonld = { "@context": "https://schema.org", "@graph": [
@@ -974,6 +1047,9 @@ for(const L of Object.values(LOCALES)){
   const resDir = join(root, L.base.replace(/^\/|\/$/g, ""), RESOURCES[L.lang].dir);
   await mkdir(join(resDir, RESOURCES[L.lang].items[0].slug), { recursive: true });
   await writeFile(join(resDir, "index.html"), resourcesPage(L));
+  const agendaDir = join(root, L.base.replace(/^\/|\/$/g, ""), "agenda");
+  await mkdir(agendaDir, { recursive: true });
+  await writeFile(join(agendaDir, "index.html"), agendaPage(L));
   await writeFile(join(resDir, RESOURCES[L.lang].items[0].slug, "index.html"), seoAuditPage(L));
   const homePath = join(root, L.home);
   let home = await readFile(homePath, "utf8");
@@ -1000,6 +1076,9 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", inLangu
 </script>`, "");
   }
   await writeFile(homePath, home);
+  const miraPath = join(root, L.lang === "es" ? "mira/index.html" : "en/mira/index.html");
+  const mira = await readFile(miraPath, "utf8");
+  if(mira.includes("<!-- mira-casos:inicio")){ await writeFile(miraPath, fill(mira, "mira-casos", miraShowcase(L), "      ")); }
   console.log(`${L.lang}: ${L.data.length} páginas en ${L.base}${L.dir}/ ${PREVIEW ? "(vista previa, noindex)" : ""}`);
 }
 await writeFile(join(root, "assets/js/servicios.js"), clientData);
@@ -1092,6 +1171,37 @@ function methodSection(L){
       <div class="actions method-cta"><a class="btn btn-primary" href="${M.ctaUrl}">${esc(M.cta)} <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#${L.lang === "es" ? "hechos" : "done"}">${esc(M.see)} <span aria-hidden="true">&darr;</span></a></div>
     </div>
   </section>`;
+}
+
+/* the MIRA's intro shows who already went through it: the approved cases,
+   and under them the demo projects */
+function miraShowcase(L){
+  const MIRA_CASES = ["kaffeeplatz", "rivas-seven", "psicoformando", "modularity"];
+  const W = L.lang === "es"
+    ? { k:"Ellas ya pasaron por la mesa", h:"Marcas que ya <em>miramos</em>", lead:"Cada una empezó igual que tú: contándonos de dónde venía y a dónde quería llegar. Así se ven hoy.",
+        dk:"Para ver antes de imaginar el tuyo", dh:"Proyectos <em>demo</em>", dlead:"Sitios completos que hicimos para marcas inventadas, o como concepto para una marca real. Recórrelos como si fueran de verdad: así podría verse el tuyo." }
+    : { k:"They've already been at the table", h:"Brands we've already <em>looked at</em>", lead:"Each one started just like you: telling us where it came from and where it wanted to go. This is how they look today.",
+        dk:"See one before you picture yours", dh:"Demo <em>projects</em>", dlead:"Complete websites we built for made-up brands, or as a concept for a real one. Browse them as if they were real: this is how yours could look." };
+  const X = EXAMPLE_WORDS[L.lang];
+  const cases = MIRA_CASES.map(slug => PROJECTS.find(p => p.case === slug)).filter(Boolean).map((p, i) => card(L, p, i));
+  const demos = EXAMPLES.map((e, i) => card(L, {
+    title:e.title, short:e[L.lang].short, services:e.services, status:e[L.lang].status || X.status, year:e[L.lang].rubro,
+    image:`assets/img/ejemplos/${e.slug}.jpg`, alt:e[L.lang].alt, links:[{ label:X.see, url:e.url || exampleUrl(e.slug) }]
+  }, i));
+  const block = (k, h, lead, cards, id) => `<div class="mira-show" id="${id}">
+        <div class="sec-head row-head">
+          <div>
+            <p class="kicker">${esc(k)}</p>
+            <h2 class="big mira-show-h">${h}</h2>
+          </div>
+          <p class="lead">${esc(lead)}</p>
+        </div>
+        <ol class="work">
+          ${cards.join("\n          ")}
+        </ol>
+      </div>`;
+  return block(W.k, W.h, W.lead, cases, L.lang === "es" ? "casos" : "cases") + "\n      " +
+    block(W.dk, W.dh, W.dlead, demos, L.lang === "es" ? "demos" : "demos");
 }
 
 function casesIndexPage(L){
